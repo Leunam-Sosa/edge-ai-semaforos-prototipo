@@ -35,23 +35,23 @@
 <body class="bg-[#f1f5f9] text-[#0f172a] min-h-screen flex flex-col">
 
   <!-- ENCABEZADO SUPERIOR Y BARRA DE NAVEGACIÓN -->
-  <header class="bg-[#0f172a] text-white border-b border-[#334155]">
+  <header class="bg-white text-[#0f172a] border-b border-[#cbd5e1]">
     <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center gap-3">
         <!-- Ícono semáforo SVG plano -->
-        <div class="w-10 h-10 rounded bg-[#1e293b] border border-[#334155] flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded bg-[#f8fafc] border border-[#cbd5e1] flex items-center justify-center shrink-0">
           <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
-            <rect x="2" y="1" width="16" height="26" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="2" y="1" width="16" height="26" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
             <circle cx="10" cy="6.5" r="3" fill="#ef4444"/>
             <circle cx="10" cy="14" r="3" fill="#f59e0b"/>
             <circle cx="10" cy="21.5" r="3" fill="#22c55e"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#0f172a] leading-tight">
             Sistema de Control Semafórico Adaptativo — Edge AI | YOLOv8 • OpenCV • SUMO
           </h1>
-          <p class="text-xs text-[#94a3b8]">
+          <p class="text-xs text-[#475569]">
             Prototipo Académico de Simulación Vial • Santo Domingo Oeste, Rep. Dom.
           </p>
         </div>
@@ -59,10 +59,10 @@
 
       <!-- Controles globales de simulación y selector de intersección -->
       <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-[#1e293b] px-2.5 py-1.5 rounded border border-[#334155]">
-          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase">Intersección:</span>
+        <div class="flex items-center gap-1.5 bg-[#f8fafc] px-2.5 py-1.5 rounded border border-[#cbd5e1]">
+          <span class="text-[11px] font-semibold text-[#475569] uppercase">Intersección:</span>
           <select id="globalIntersectionSelect" onchange="changeIntersection(this.value)"
-            class="bg-[#0f172a] text-white text-xs font-medium px-2 py-1 rounded border border-[#475569] focus:outline-none">
+            class="bg-white text-[#0f172a] text-xs font-medium px-2 py-1 rounded border border-[#cbd5e1] focus:outline-none">
             <option value="INT-01">INT-01: Av. Los Beisbolistas / Prol. 27 de Febrero</option>
             <option value="INT-02">INT-02: Av. Los Beisbolistas / Autopista Duarte</option>
           </select>
@@ -74,33 +74,33 @@
         </button>
 
         <button onclick="resetSimulation()"
-          class="px-3 py-1.5 rounded text-xs font-semibold bg-[#334155] text-white border border-[#475569] cursor-pointer">
+          class="px-3 py-1.5 rounded text-xs font-semibold bg-[#f1f5f9] text-[#0f172a] border border-[#cbd5e1] cursor-pointer">
           Reiniciar Tráfico
         </button>
       </div>
     </div>
 
-    <!-- Barra de pestañas exactas del Capítulo IV (4.3.1 a 4.3.5) -->
-    <nav class="bg-[#1e293b] border-t border-[#334155]">
-      <div class="max-w-[1440px] mx-auto px-4 flex flex-wrap gap-1 py-1.5">
+    <!-- Barra de pestañas exactas del Capítulo IV (4.3.1 a 4.3.5) — Única sección azul -->
+    <nav class="bg-[#2563eb] border-t border-[#1d4ed8]">
+      <div class="max-w-[1440px] mx-auto px-4 flex flex-wrap gap-1.5 py-1.5">
         <button onclick="switchTab('panel')" id="tab-panel"
-          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#2563eb] text-white cursor-pointer">
+          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-white text-[#1d4ed8] border border-white cursor-pointer">
           1. Panel Principal
         </button>
         <button onclick="switchTab('intersecciones')" id="tab-intersecciones"
-          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1e293b] text-[#cbd5e1] cursor-pointer">
+          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1d4ed8] text-white border border-[#3b82f6] cursor-pointer">
           2. Intersecciones y Accesos
         </button>
         <button onclick="switchTab('deteccion')" id="tab-deteccion"
-          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1e293b] text-[#cbd5e1] cursor-pointer">
+          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1d4ed8] text-white border border-[#3b82f6] cursor-pointer">
           3. Detección y Conteo
         </button>
         <button onclick="switchTab('simulacion')" id="tab-simulacion"
-          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1e293b] text-[#cbd5e1] cursor-pointer">
+          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1d4ed8] text-white border border-[#3b82f6] cursor-pointer">
           4. Simulación SUMO
         </button>
         <button onclick="switchTab('resultados')" id="tab-resultados"
-          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1e293b] text-[#cbd5e1] cursor-pointer">
+          class="tab-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#1d4ed8] text-white border border-[#3b82f6] cursor-pointer">
           5. Resultados y Comparación
         </button>
       </div>
@@ -178,80 +178,7 @@
         </div>
       </div>
 
-      <!-- Grid inferior: Accesos rápidos a los 4 módulos + Vista previa en vivo -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Columna izquierda: Accesos directos a módulos -->
-        <div class="lg:col-span-5 bg-white border border-[#cbd5e1] rounded p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <h3 class="text-sm font-bold text-[#0f172a] uppercase tracking-wide border-b border-[#e2e8f0] pb-2">
-              Accesos a Módulos del Sistema
-            </h3>
-            <p class="text-xs text-[#475569] mt-2">
-              Seleccione un módulo operativo para configurar parámetros viales, supervisar la inferencia Edge AI o ejecutar escenarios comparativos en SUMO.
-            </p>
-
-            <div class="space-y-2.5 mt-4">
-              <button onclick="switchTab('intersecciones')"
-                class="w-full text-left p-3 rounded bg-[#f8fafc] border border-[#cbd5e1] flex items-center justify-between cursor-pointer">
-                <div>
-                  <p class="text-xs font-bold text-[#0f172a]">Módulo 1: Configuración de Intersección y Accesos</p>
-                  <p class="text-[11px] text-[#475569]">Entidades: Intersecciones, Accesos y FasesSemaforicas</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-[#0f172a] text-white text-xs font-semibold">Abrir</span>
-              </button>
-
-              <button onclick="switchTab('deteccion')"
-                class="w-full text-left p-3 rounded bg-[#f8fafc] border border-[#cbd5e1] flex items-center justify-between cursor-pointer">
-                <div>
-                  <p class="text-xs font-bold text-[#0f172a]">Módulo 2: Detección y Conteo Vehicular (Edge AI)</p>
-                  <p class="text-[11px] text-[#475569]">Procesamiento YOLOv8 + OpenCV ROI y DecisionControl</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-[#2563eb] text-white text-xs font-semibold">Abrir</span>
-              </button>
-
-              <button onclick="switchTab('simulacion')"
-                class="w-full text-left p-3 rounded bg-[#f8fafc] border border-[#cbd5e1] flex items-center justify-between cursor-pointer">
-                <div>
-                  <p class="text-xs font-bold text-[#0f172a]">Módulo 3: Ejecución y Seguimiento en SUMO</p>
-                  <p class="text-[11px] text-[#475569]">Simulación microscópica TraCI: Tiempos Fijos vs. Adaptativo</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-[#16a34a] text-white text-xs font-semibold">Abrir</span>
-              </button>
-
-              <button onclick="switchTab('resultados')"
-                class="w-full text-left p-3 rounded bg-[#f8fafc] border border-[#cbd5e1] flex items-center justify-between cursor-pointer">
-                <div>
-                  <p class="text-xs font-bold text-[#0f172a]">Módulo 4: Resultados y Comparación Cuantitativa</p>
-                  <p class="text-[11px] text-[#475569]">Análisis de colas, espera y retraso (ResultadosMetricas)</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-[#334155] text-white text-xs font-semibold">Abrir</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="p-3 rounded bg-[#f1f5f9] border border-[#cbd5e1] text-[11px] text-[#334155]">
-            <strong>Estado de Fase Actual:</strong> <span id="panelPhaseBanner" class="font-mono-code font-semibold text-[#166534]">FASE-01 (Av. Los Beisbolistas N-S) — VERDE</span>
-          </div>
-        </div>
-
-        <!-- Columna derecha: Vista previa en vivo de la intersección -->
-        <div class="lg:col-span-7 bg-white border border-[#cbd5e1] rounded p-5 flex flex-col">
-          <div class="flex items-center justify-between border-b border-[#e2e8f0] pb-2 mb-3">
-            <div>
-              <h3 class="text-sm font-bold text-[#0f172a] uppercase tracking-wide">
-                Vista Previa en Vivo de la Intersección Simulada
-              </h3>
-              <p class="text-[11px] text-[#475569]">Flujo vehicular en tiempo real con control semafórico activo</p>
-            </div>
-            <span id="panelSimBadge" class="px-2.5 py-1 rounded text-xs font-mono-code font-semibold bg-[#dcfce7] text-[#166534] border border-[#86efac]">
-              MODO: ADAPTATIVO
-            </span>
-          </div>
-          <div class="w-full h-[320px] bg-[#1e293b] rounded border border-[#94a3b8] overflow-hidden relative">
-            <canvas id="canvasPreview" class="w-full h-full block"></canvas>
-          </div>
-        </div>
-      </div>
+      <span id="panelSimBadge" class="sr-only">MODO: ADAPTATIVO</span>
     </section>
 
     <!-- ===================================================================== -->
@@ -265,7 +192,6 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-[#0f172a]">Ficha Técnica de Intersección y Parámetros Semafóricos</h2>
-            <p class="text-xs text-[#475569]">Correspondencia directa con las tablas <code class="font-mono-code">Intersecciones</code>, <code class="font-mono-code">Accesos</code> y <code class="font-mono-code">FasesSemaforicas</code>.</p>
           </div>
           <div class="flex items-center gap-2">
             <label class="text-xs font-semibold text-[#334155]">Seleccionar Intersección:</label>
@@ -499,7 +425,6 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <h2 class="text-lg font-bold text-[#0f172a]">Entorno Microscópico SUMO + Interfaz TraCI</h2>
-            <p class="text-xs text-[#475569]">Control de colas vehiculares sin solapamiento, respeto de línea de pare y transición dinámica de fases.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
@@ -813,10 +738,6 @@
     // =========================================================================
     // 2. MOTOR DE SIMULACIÓN VEHICULAR (FÍSICA SIN SUPERPOSICIÓN)
     // =========================================================================
-    // Coordenada 1D `distToStop`:
-    //   > 0 : Distancia en píxeles antes de la línea de pare (acercándose).
-    //   = 0 : Exactamente en la línea de pare.
-    //   < 0 : Cruzando la intersección y alejándose hacia el borde de salida.
     const VEHICLE_TYPES = [
       { type: 'auto',  label: 'auto',    length: 26, width: 13, color: '#e2e8f0', yoloColor: '#22c55e', baseSpeed: 115 },
       { type: 'bus',   label: 'autobús', length: 38, width: 15, color: '#cbd5e1', yoloColor: '#3b82f6', baseSpeed: 95  },
@@ -861,9 +782,9 @@
     }
 
     function pickVehicleSpec(idx, lane) {
-      if (idx % 4 === 2 && lane === 1) return VEHICLE_TYPES[1]; // autobús
-      if (idx % 3 === 1 && lane === 0) return VEHICLE_TYPES[2]; // moto
-      return VEHICLE_TYPES[0]; // auto
+      if (idx % 4 === 2 && lane === 1) return VEHICLE_TYPES[1];
+      if (idx % 3 === 1 && lane === 0) return VEHICLE_TYPES[2];
+      return VEHICLE_TYPES[0];
     }
 
     function isApproachGreen(approach) {
@@ -876,7 +797,6 @@
     function updateTrafficPhysics(dt) {
       if (state.paused) return;
 
-      // Actualizar reloj y temporizador semafórico
       state.simSeconds += dt;
       state.phaseTimer -= dt;
 
@@ -884,47 +804,38 @@
         advanceTrafficSignal();
       }
 
-      const maxTravelPastStop = 340; // Distancia tras cruzar donde el carro sale de pantalla
-      const spawnDist = 295;         // Distancia inicial desde la línea de pare al entrar
+      const maxTravelPastStop = 340;
+      const spawnDist = 295;
 
-      // Agrupar vehículos por (approach, lane)
       APPROACHES.forEach(app => {
         const green = isApproachGreen(app);
 
         for (let lane = 0; lane < 2; lane++) {
           const laneVehicles = state.vehicles
             .filter(v => v.approach === app && v.lane === lane)
-            .sort((a, b) => a.distToStop - b.distToStop); // El más adelantado (menor distToStop) va primero
+            .sort((a, b) => a.distToStop - b.distToStop);
 
           for (let i = 0; i < laneVehicles.length; i++) {
             const v = laneVehicles[i];
-            let minAllowedDist = -Infinity; // Qué tan cerca/pasado del stopLine puede llegar
+            let minAllowedDist = -Infinity;
 
-            // 1. Restricción de línea de pare si el semáforo está en ROJO o AMARILLO
-            // y el vehículo todavía no ha cruzado la línea (distToStop >= STOP_OFFSET - 2)
             if (!green && v.distToStop >= STOP_OFFSET - 2) {
               minAllowedDist = Math.max(minAllowedDist, STOP_OFFSET);
             }
 
-            // 2. Restricción por el vehículo delantero (Car-Following estricto sin superposición)
             if (i > 0) {
               const leader = laneVehicles[i - 1];
-              // El parachoques delantero de `v` no puede pasar de:
-              // leader.distToStop + leader.length + MIN_SAFE_GAP
               const leaderSafeLimit = leader.distToStop + leader.length + MIN_SAFE_GAP;
               minAllowedDist = Math.max(minAllowedDist, leaderSafeLimit);
             }
 
-            // Distancia disponible para avanzar
             const availableGap = v.distToStop - minAllowedDist;
 
             if (availableGap <= 0.5) {
-              // Detenido completamente en cola o línea de pare
               v.distToStop = Math.max(v.distToStop, minAllowedDist);
               v.speed = 0;
               v.braking = true;
             } else {
-              // Desaceleración suave al acercarse a un obstáculo (< 55px)
               let desiredSpeed = v.maxSpeed;
               if (availableGap < 55) {
                 desiredSpeed = Math.max(12, v.maxSpeed * (availableGap / 55));
@@ -933,7 +844,6 @@
                 v.braking = false;
               }
 
-              // Aceleración progresiva
               if (v.speed < desiredSpeed) {
                 v.speed = Math.min(desiredSpeed, v.speed + 140 * dt);
               } else {
@@ -953,11 +863,9 @@
             }
           }
 
-          // Reubicar vehículos que ya salieron de la intersección al final de la cola si hay espacio seguro
           for (let i = laneVehicles.length - 1; i >= 0; i--) {
             const v = laneVehicles[i];
             if (v.distToStop < -maxTravelPastStop) {
-              // Buscar el vehículo más lejano en este carril
               const others = laneVehicles.filter(o => o.id !== v.id);
               const farthestDist = others.length > 0
                 ? Math.max(...others.map(o => o.distToStop + o.length))
@@ -1002,7 +910,6 @@
       if (state.controlMode === 'Fijo') {
         return Math.round((faseObj.tiempoMinimo + faseObj.tiempoMaximo) / 2);
       }
-      // Lógica adaptativa acotada a [Tiempo_Minimo, Tiempo_Maximo]
       const raw = faseObj.tiempoMinimo + demandCount * 3;
       return Math.max(faseObj.tiempoMinimo, Math.min(faseObj.tiempoMaximo, raw));
     }
@@ -1044,50 +951,40 @@
       const cx = Math.floor(W / 2);
       const cy = Math.floor(H / 2);
 
-      // Geometría de calzada (4 carriles totales por vía: 2 por sentido)
       const laneW = 24;
-      const halfRoad = laneW * 2; // 48px por sentido -> 96px ancho total de vía
-      const stopLineOffset = halfRoad + 14; // Distancia desde el centro de la intersección a la línea de pare
+      const halfRoad = laneW * 2;
+      const stopLineOffset = halfRoad + 14;
 
-      // Fondo entorno urbano plano
       ctx.fillStyle = isYoloMode ? '#0f172a' : '#1e293b';
       ctx.fillRect(0, 0, W, H);
 
-      // Bloques de manzanas alrededor
       ctx.fillStyle = isYoloMode ? '#1e293b' : '#334155';
       ctx.fillRect(0, 0, cx - halfRoad, cy - halfRoad);
       ctx.fillRect(cx + halfRoad, 0, W - (cx + halfRoad), cy - halfRoad);
       ctx.fillRect(0, cy + halfRoad, cx - halfRoad, H - (cy + halfRoad));
       ctx.fillRect(cx + halfRoad, cy + halfRoad, W - (cx + halfRoad), H - (cy + halfRoad));
 
-      // Asfalto de las 2 avenidas
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(cx - halfRoad, 0, halfRoad * 2, H);
       ctx.fillRect(0, cy - halfRoad, W, halfRoad * 2);
 
-      // Líneas amarillas divisoras centrales (doble sentido)
       ctx.strokeStyle = '#eab308';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      // Norte y Sur
       ctx.moveTo(cx, 0); ctx.lineTo(cx, cy - stopLineOffset);
       ctx.moveTo(cx, cy + stopLineOffset); ctx.lineTo(cx, H);
-      // Este y Oeste
       ctx.moveTo(0, cy); ctx.lineTo(cx - stopLineOffset, cy);
       ctx.moveTo(cx + stopLineOffset, cy); ctx.lineTo(W, cy);
       ctx.stroke();
 
-      // Líneas blancas discontinuas entre carriles del mismo sentido
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([8, 8]);
       ctx.beginPath();
-      // Vertical
       ctx.moveTo(cx - laneW, 0); ctx.lineTo(cx - laneW, cy - stopLineOffset);
       ctx.moveTo(cx + laneW, 0); ctx.lineTo(cx + laneW, cy - stopLineOffset);
       ctx.moveTo(cx - laneW, cy + stopLineOffset); ctx.lineTo(cx - laneW, H);
       ctx.moveTo(cx + laneW, cy + stopLineOffset); ctx.lineTo(cx + laneW, H);
-      // Horizontal
       ctx.moveTo(0, cy - laneW); ctx.lineTo(cx - stopLineOffset, cy - laneW);
       ctx.moveTo(0, cy + laneW); ctx.lineTo(cx - stopLineOffset, cy + laneW);
       ctx.moveTo(cx + stopLineOffset, cy - laneW); ctx.lineTo(W, cy - laneW);
@@ -1095,44 +992,32 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Líneas de pare blancas sólidas
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      // Acceso Norte (baja por lado izquierdo: cx - halfRoad a cx)
       ctx.moveTo(cx - halfRoad, cy - stopLineOffset); ctx.lineTo(cx, cy - stopLineOffset);
-      // Acceso Sur (sube por lado derecho: cx a cx + halfRoad)
       ctx.moveTo(cx, cy + stopLineOffset); ctx.lineTo(cx + halfRoad, cy + stopLineOffset);
-      // Acceso Oeste (va hacia derecha por mitad inferior: cy a cy + halfRoad)
       ctx.moveTo(cx - stopLineOffset, cy); ctx.lineTo(cx - stopLineOffset, cy + halfRoad);
-      // Acceso Este (va hacia izquierda por mitad superior: cy - halfRoad a cy)
       ctx.moveTo(cx + stopLineOffset, cy - halfRoad); ctx.lineTo(cx + stopLineOffset, cy);
       ctx.stroke();
 
-      // Zonas ROI OpenCV (solo en pantalla Detección)
       if (isYoloMode) {
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 4]);
-        // ROI Norte
         ctx.strokeRect(cx - halfRoad + 3, 12, halfRoad - 6, cy - stopLineOffset - 18);
-        // ROI Sur
         ctx.strokeRect(cx + 3, cy + stopLineOffset + 6, halfRoad - 6, H - (cy + stopLineOffset) - 18);
-        // ROI Oeste
         ctx.strokeRect(12, cy + 3, cx - stopLineOffset - 18, halfRoad - 6);
-        // ROI Este
         ctx.strokeRect(cx + stopLineOffset + 6, cy - halfRoad + 3, W - (cx + stopLineOffset) - 18, halfRoad - 6);
         ctx.setLineDash([]);
       }
 
-      // Etiquetas de calles
       const intObj = INTERSECTIONS[state.selectedInt];
       ctx.fillStyle = '#e2e8f0';
       ctx.font = '600 11px Inter, sans-serif';
       ctx.fillText('Av. Los Beisbolistas (N-S)', cx + halfRoad + 10, 20);
       ctx.fillText(intObj.crossStreetName + ' (E-O)', 12, cy - halfRoad - 10);
 
-      // Dibujar Semáforos en las 4 esquinas
       const nsColor = state.signalState === 'NS_GREEN' ? '#22c55e' : state.signalState === 'NS_YELLOW' ? '#f59e0b' : '#ef4444';
       const ewColor = state.signalState === 'EW_GREEN' ? '#22c55e' : state.signalState === 'EW_YELLOW' ? '#f59e0b' : '#ef4444';
 
@@ -1141,34 +1026,29 @@
       drawTrafficLightBox(ctx, cx - stopLineOffset - 18, cy + halfRoad + 6,  ewColor);
       drawTrafficLightBox(ctx, cx + stopLineOffset + 4,  cy - halfRoad - 20, ewColor);
 
-      // Dibujar todos los vehículos
       state.vehicles.forEach(v => {
         const laneCenterOffset = v.lane === 0 ? laneW * 0.5 : laneW * 1.5;
         let vx = 0, vy = 0, vw = 0, vh = 0;
 
         if (v.approach === 'N') {
-          // Baja hacia el sur: parachoques delantero en y = (cy - stopLineOffset) - v.distToStop
           const frontY = (cy - stopLineOffset) - v.distToStop;
           vw = v.width;
           vh = v.length;
           vx = cx - laneCenterOffset - vw / 2;
           vy = frontY - vh;
         } else if (v.approach === 'S') {
-          // Sube hacia el norte: parachoques delantero en y = (cy + stopLineOffset) + v.distToStop
           const frontY = (cy + stopLineOffset) + v.distToStop;
           vw = v.width;
           vh = v.length;
           vx = cx + laneCenterOffset - vw / 2;
           vy = frontY;
         } else if (v.approach === 'W') {
-          // Avanza hacia el este: parachoques delantero en x = (cx - stopLineOffset) - v.distToStop
           const frontX = (cx - stopLineOffset) - v.distToStop;
           vw = v.length;
           vh = v.width;
           vx = frontX - vw;
           vy = cy + laneCenterOffset - vh / 2;
         } else if (v.approach === 'E') {
-          // Avanza hacia el oeste: parachoques delantero en x = (cx + stopLineOffset) + v.distToStop
           const frontX = (cx + stopLineOffset) + v.distToStop;
           vw = v.length;
           vh = v.width;
@@ -1176,14 +1056,12 @@
           vy = cy - laneCenterOffset - vh / 2;
         }
 
-        // Cuerpo del vehículo
         ctx.fillStyle = v.color;
         ctx.fillRect(vx, vy, vw, vh);
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 1;
         ctx.strokeRect(vx, vy, vw, vh);
 
-        // Luces de freno rojas si está frenando o detenido en cola
         if (v.braking || v.speed === 0) {
           ctx.fillStyle = '#ef4444';
           if (v.approach === 'N') ctx.fillRect(vx + 1, vy, vw - 2, 2.5);
@@ -1192,7 +1070,6 @@
           if (v.approach === 'E') ctx.fillRect(vx + vw - 2.5, vy + 1, 2.5, vh - 2);
         }
 
-        // Bounding Box YOLOv8 + etiqueta en modo Detección
         if (isYoloMode && vx > -20 && vx < W + 20 && vy > -20 && vy < H + 20) {
           ctx.strokeStyle = v.yoloColor;
           ctx.lineWidth = 1.8;
@@ -1230,14 +1107,14 @@
       ['panel', 'intersecciones', 'deteccion', 'simulacion', 'resultados'].forEach(id => {
         document.getElementById(`view-${id}`).classList.add('hidden');
         const btn = document.getElementById(`tab-${id}`);
-        btn.classList.remove('bg-[#2563eb]', 'text-white');
-        btn.classList.add('bg-[#1e293b]', 'text-[#cbd5e1]');
+        btn.classList.remove('bg-white', 'text-[#1d4ed8]', 'border-white');
+        btn.classList.add('bg-[#1d4ed8]', 'text-white', 'border-[#3b82f6]');
       });
 
       document.getElementById(`view-${tabId}`).classList.remove('hidden');
       const activeBtn = document.getElementById(`tab-${tabId}`);
-      activeBtn.classList.remove('bg-[#1e293b]', 'text-[#cbd5e1]');
-      activeBtn.classList.add('bg-[#2563eb]', 'text-white');
+      activeBtn.classList.remove('bg-[#1d4ed8]', 'text-white', 'border-[#3b82f6]');
+      activeBtn.classList.add('bg-white', 'text-[#1d4ed8]', 'border-white');
 
       if (tabId === 'resultados') {
         renderComparisonChart();
@@ -1254,7 +1131,6 @@
       document.getElementById('panelIntSubtitle').textContent = `Ubicación: ${intObj.ubicacion} • Alcance: Entorno de Simulación Controlada`;
       document.getElementById('sumoCanvasTitle').textContent = `Red Vial SUMO — ${intObj.id}: ${intObj.nombre}`;
 
-      // Actualizar ficha de Intersecciones y Accesos
       document.getElementById('cfgIntId').textContent = intObj.id;
       document.getElementById('cfgIntName').textContent = intObj.nombre;
       document.getElementById('cfgIntLocation').textContent = intObj.ubicacion;
@@ -1404,7 +1280,6 @@
       document.getElementById('resDelayFixed').textContent = `${data.fixed.delay.toFixed(2)} s`;
       document.getElementById('resDelayDiff').textContent = `-${dDiff}% reducción`;
 
-      // Actualizar también KPIs del Panel Principal
       document.getElementById('kpiQueueLength').textContent = `${data.adapt.queue.toFixed(1)} m`;
       document.getElementById('kpiWaitTime').textContent = `${data.adapt.wait.toFixed(1)} s`;
       document.getElementById('kpiDelayTime').textContent = `${data.adapt.delay.toFixed(1)} s`;
@@ -1460,7 +1335,6 @@
       const chartH = H - padTop - padBottom;
       const chartW = W - padLeft - 20;
 
-      // Leyenda superior
       ctx.fillStyle = '#64748b';
       ctx.fillRect(padLeft, 10, 12, 12);
       ctx.fillStyle = '#0f172a';
@@ -1472,7 +1346,6 @@
       ctx.fillStyle = '#0f172a';
       ctx.fillText('Control Adaptativo Edge AI', padLeft + 133, 20);
 
-      // Líneas horizontales guía
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
@@ -1488,14 +1361,12 @@
         ctx.fillText(valLabel, 8, y + 3);
       }
 
-      // Barras agrupadas
       const groupW = chartW / 3;
       const barW = Math.min(34, groupW * 0.28);
 
       labels.forEach((lbl, idx) => {
         const centerX = padLeft + groupW * idx + groupW / 2;
 
-        // Barra Tiempos Fijos
         const hFixed = (fixedVals[idx] / maxVal) * chartH;
         ctx.fillStyle = '#64748b';
         ctx.fillRect(centerX - barW - 3, padTop + chartH - hFixed, barW, hFixed);
@@ -1503,13 +1374,11 @@
         ctx.font = '600 10px JetBrains Mono, monospace';
         ctx.fillText(fixedVals[idx].toFixed(1), centerX - barW - 3, padTop + chartH - hFixed - 4);
 
-        // Barra Adaptativo
         const hAdapt = (adaptVals[idx] / maxVal) * chartH;
         ctx.fillStyle = '#16a34a';
         ctx.fillRect(centerX + 3, padTop + chartH - hAdapt, barW, hAdapt);
         ctx.fillText(adaptVals[idx].toFixed(1), centerX + 3, padTop + chartH - hAdapt - 4);
 
-        // Etiqueta eje X
         ctx.fillStyle = '#334155';
         ctx.font = '600 11px Inter, sans-serif';
         const tw = ctx.measureText(lbl).width;
@@ -1539,7 +1408,6 @@
       document.getElementById('kpiTotalVehicles').textContent = `${total} veh`;
       document.getElementById('sumoClockLabel').textContent = `Tiempo Simulación: ${state.simSeconds.toFixed(1)} s`;
 
-      // Actualizar estado de fases en Panel y Simulación SUMO
       const secLeft = Math.max(0, Math.ceil(state.phaseTimer));
       const p1Card = document.getElementById('phaseCard1');
       const p2Card = document.getElementById('phaseCard2');
@@ -1559,8 +1427,6 @@
         p2Card.className = 'p-3 rounded border border-[#cbd5e1] bg-[#f8fafc]';
         p2Badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono-code font-bold bg-[#dc2626] text-white';
         p2Badge.textContent = 'ROJO';
-
-        document.getElementById('panelPhaseBanner').textContent = `FASE-01 (Av. Los Beisbolistas N-S) — ${isYellow ? 'AMARILLO' : 'VERDE'} (${secLeft}s)`;
       } else {
         const isYellow = state.signalState === 'EW_YELLOW';
         p2Card.className = isYellow ? 'p-3 rounded border border-[#f59e0b] bg-[#fef3c7]' : 'p-3 rounded border border-[#16a34a] bg-[#dcfce7]';
@@ -1570,11 +1436,8 @@
         p1Card.className = 'p-3 rounded border border-[#cbd5e1] bg-[#f8fafc]';
         p1Badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono-code font-bold bg-[#dc2626] text-white';
         p1Badge.textContent = 'ROJO';
-
-        document.getElementById('panelPhaseBanner').textContent = `FASE-02 (${intObj.crossStreetName} E-O) — ${isYellow ? 'AMARILLO' : 'VERDE'} (${secLeft}s)`;
       }
 
-      // Actualizar tabla DeteccionesVehiculares en pantalla 3
       const nowStr = new Date().toTimeString().split(' ')[0];
       const tbodyDet = document.getElementById('tableDeteccionesBody');
       tbodyDet.innerHTML = intObj.accesos.map(acc => `
@@ -1585,7 +1448,6 @@
         </tr>
       `).join('');
 
-      // Actualizar tarjeta DecisionControl en pantalla 3
       const activeIsNS = state.signalState.startsWith('NS');
       const activeFase = activeIsNS ? intObj.fases[0] : intObj.fases[1];
       const activeDemand = activeIsNS ? (counts.N + counts.S) : (counts.E + counts.W);
@@ -1594,7 +1456,6 @@
       document.getElementById('detDecisionGreen').textContent = `${state.assignedGreen.toFixed(2)} s`;
       document.getElementById('detDecisionBounds').textContent = `${activeFase.tiempoMinimo}s – ${activeFase.tiempoMaximo}s`;
 
-      // Actualizar lista de logs TraCI
       document.getElementById('traciLogList').innerHTML = state.traciLogs.map(log => `
         <div class="p-2 rounded bg-[#f8fafc] border border-[#e2e8f0] text-[#334155]">${log}</div>
       `).join('');
@@ -1622,10 +1483,7 @@
 
       updateTrafficPhysics(dt);
 
-      // Dibujar el canvas visible según la pestaña activa
-      if (state.activeTab === 'panel') {
-        renderTrafficCanvas('canvasPreview', false);
-      } else if (state.activeTab === 'deteccion') {
+      if (state.activeTab === 'deteccion') {
         renderTrafficCanvas('canvasYolo', true);
       } else if (state.activeTab === 'simulacion') {
         renderTrafficCanvas('canvasSumo', false);
